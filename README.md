@@ -77,6 +77,59 @@ python -m pytest foodsecurity_ai/tests -q
 
 Las pruebas usan datos sintéticos: no necesitan PostgreSQL ni los microdatos reales. La guía completa (base de datos, variables de entorno, Docker y entrenamiento) está en [`LEEME.md`](LEEME.md).
 
+## Levantar el sistema
+
+Requisitos: haber completado la instalación anterior y disponer de PostgreSQL 16 (propio o mediante Docker). La aplicación se abre en <http://127.0.0.1:8501>.
+
+### 1. Crear un usuario de la aplicación
+
+```bash
+python app_streamlit/app/auth.py
+```
+
+Pide usuario, rol (`admin`, `analista` o `lector`) y clave, y devuelve un registro JSON. La variable `FSAI_USUARIOS` es una lista de esos registros: `[ {...} ]`.
+
+### Opción A: sin Docker
+
+1. Cree la base de datos y aplique el esquema:
+
+```bash
+createdb fsai
+psql -d fsai -f sql/01_ddl_fsai.sql
+psql -d fsai -f sql/02_roles_grants.sql
+psql -d fsai -f app_streamlit/sql/02_indices.sql
+```
+
+2. Defina las variables de entorno (PowerShell; en Linux/macOS use `export`):
+
+```powershell
+$env:FSAI_DATABASE_URL  = "postgresql+psycopg2://USUARIO:CLAVE@localhost:5432/fsai"
+$env:FSAI_SALT          = "UNA_CADENA_SECRETA_LARGA"
+$env:FSAI_USUARIOS      = '[REGISTRO_JSON_DEL_PASO_1]'
+$env:FSAI_RAIZ_PROYECTO = "$PWDoodsecurity_ai"
+```
+
+3. Inicie la aplicación:
+
+```bash
+streamlit run app_streamlit/app/app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Para detenerla, pulse `Ctrl+C`.
+
+### Opción B: con Docker Compose
+
+```bash
+cd app_streamlit
+cp .env.example .env      # en Windows: copy .env.example .env
+# complete POSTGRES_PASSWORD y FSAI_USUARIOS en .env (no lo suba al repositorio)
+docker compose up --build
+```
+
+> La configuración de Compose está validada, pero la imagen no se ha construido ni probado en una instalación limpia.
+
+Sin datos ni modelos entrenados (no se incluyen en el repositorio), las páginas de predicción no mostrarán resultados.
+
 ## Datos
 
 Este repositorio **no** redistribuye datos de terceros:
