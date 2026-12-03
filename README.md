@@ -37,7 +37,7 @@ Este repositorio contiene el sistema que respalda el estudio *«Modelos explicab
 | Prevalencia ponderada de inseguridad moderada o severa | 26,8 % |
 | Efecto de añadir indicadores territoriales sobre el F1 macro | −0,8 a +0,4 puntos porcentuales; los intervalos incluyen el cero |
 
-La capacidad predictiva con variables socioeconómicas es **modesta**, ningún modelo resultó claramente superior y los indicadores territoriales **no mostraron una mejora demostrada**.
+Al evaluar con departamentos no vistos, el AUC macro baja entre 0,016 y 0,021. La capacidad predictiva con variables socioeconómicas es **modesta**, ningún modelo resultó claramente superior y los indicadores territoriales **no mostraron una mejora demostrada**.
 
 > **Uso responsable.** Los modelos describen asociaciones predictivas, no causas. No deben usarse para asignar ni negar ayudas a hogares individuales. Las métricas de equidad son una alerta, no una certificación.
 
@@ -54,6 +54,7 @@ foodsecurity-peru/
 ├── scripts_operacion/     Respaldo, restauración y lanzadores de entrenamiento
 ├── datos_derivados/       Indicadores territoriales por departamento y manifiestos SHA-256
 ├── resultados_agregados/  Resultados agregados (sin microdatos)
+├── analisis_posthoc/      Scripts de los análisis post hoc (solo código; ver su README)
 ├── diccionario/           Diccionario de variables
 ├── docs/                  Diseño de la aplicación y fuentes adicionales
 └── referencia_v1/         Notas de la versión anterior (desviaciones y mejoras)
@@ -92,7 +93,7 @@ Sí se incluyen los indicadores territoriales derivados (`datos_derivados/`) y l
 
 - Un solo año de encuesta (2025) y un solo país.
 - Indicadores territoriales con solo 25 valores distintos (uno por departamento) y de 2023–2024, frente a la ENAHO 2025.
-- Umbrales FIES 1-4-7 provisionales, sin la calibración oficial basada en el modelo de Rasch.
+- Umbrales FIES 1-4-7 provisionales, sin calibración oficial; la equiparación Rasch con la escala global de la FAO es solo post hoc (`analisis_posthoc/`). La FIES de la ENAHO 2025 se refiere al mes anterior.
 - 20 ensayos de Optuna en la corrida heredada y 30 en la comparación con indicadores territoriales; el protocolo prevé 100.
 - La aplicación, el respaldo y el contenedor no se verificaron contra PostgreSQL ni Docker en una instalación limpia.
 
